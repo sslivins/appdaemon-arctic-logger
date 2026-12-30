@@ -29,3 +29,7 @@ secrets.yaml
 *.swp
 *.swo
 .DS_Store
+
+# Box-side backups and hand-edit leftovers on the AppDaemon host
+*.bak*
+retained_mqtt_backup.json

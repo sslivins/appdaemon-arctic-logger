@@ -1,4 +1,19 @@
+# ======================================================================
+# DISABLED 2026-09-27: the RS485 sniffers at 192.168.10.118 (hp1) and
+# 192.168.10.121 (hp2) have been removed from BDL and no longer exist on
+# the network. Both logger instances were polling dead hosts every 30s and
+# logging an hourly "Sniffer unreachable" warning; the last row either DB
+# received was 2026-09-24 15:27.
+#
+# Left in place rather than deleted because the `arctic_logger_log` logging
+# target defined in arctic_logger/install/logs.yaml is merged into
+# appdaemon.yaml and is REUSED by hvac_metrics, hvac_excite and
+# hydronic_flow_guard. Deleting this app directory would remove that target
+# and break all three. Re-enable by removing the `disable: true` lines.
+# ======================================================================
+
 arctic_logger:
+  disable: true   # sniffer hardware removed from BDL 2026-09-27
   module: arctic_logger
   class: ArcticLogger
   log: arctic_logger_log
@@ -78,6 +93,7 @@ arctic_logger:
 # never collide. hp_id namespaces MQTT topics/unique_ids (arctic_hp2_*).
 # ===========================================================================
 arctic_logger_hp2:
+  disable: true   # sniffer hardware removed from BDL 2026-09-27
   module: arctic_logger
   class: ArcticLogger
   log: arctic_logger_log
