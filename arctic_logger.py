@@ -69,6 +69,9 @@ _MQTT_SENSORS = [
     ("discharge_temp",     "Discharge Temp",     "temperature", "measurement",  "\u00b0C", "discharge_temp"),
     ("suction_temp",       "Suction Temp",       "temperature", "measurement",  "\u00b0C", "suction_temp"),
     ("hot_water_setpoint", "Hot Water Setpoint", "temperature", "measurement",  "\u00b0C", "hot_water_setpoint"),
+    ("coil_temp",          "Outdoor Coil Temp",  "temperature", "measurement",  "\u00b0C", "coil_temp"),
+    ("eev",                "EEV Position",        None,          "measurement",  "steps", "main_eev"),
+    ("current",            "AC Current",          "current",     "measurement",  "A",    "ac_current"),
     ("mode",               "Mode",                None,          None,          None,   "mode"),
 ]
 
